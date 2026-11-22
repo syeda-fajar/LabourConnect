@@ -2955,3 +2955,278 @@ LINE 1: UPDATE "Workers" SET is_available=false WHERE "Workers".is_a...
 2026-11-22 01:47:18,126 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-22 01:47:18 UTC)" (scheduled at 2026-11-22 01:47:18.116037+00:00)
 2026-11-22 01:47:18,197 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-22 03:47:18 UTC)" executed successfully
 2026-11-22 01:49:12,213 - INFO - IP:172.19.0.1 | GET /workers | Status:404 | Time:11.37ms
+2026-11-22 01:51:27,099 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-22 01:51:27,107 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-11-22 01:51:27,109 - INFO - Scheduler started
+2026-11-22 01:51:27,116 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-22 01:51:27 UTC)" (scheduled at 2026-11-22 01:51:27.098429+00:00)
+2026-11-22 01:51:27,211 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-22 03:51:27 UTC)" executed successfully
+2026-11-22 01:52:28,606 - INFO - IP:172.19.0.1 | GET /docs | Status:200 | Time:1.32ms
+2026-11-22 01:52:30,313 - INFO - IP:172.19.0.1 | GET /openapi.json | Status:200 | Time:79.19ms
+2026-11-22 02:00:47,358 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:47,822 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:47,831 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:742.51ms
+2026-11-22 02:00:48,226 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:48,235 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:48,236 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:13.89ms
+2026-11-22 02:00:48,513 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:48,536 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:48,538 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:28.48ms
+2026-11-22 02:00:48,936 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:48,963 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:48,967 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:36.60ms
+2026-11-22 02:00:49,324 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:49,337 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:49,339 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:18.23ms
+2026-11-22 02:00:49,580 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:49,590 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:49,592 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:13.82ms
+2026-11-22 02:00:49,904 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:49,920 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:49,921 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:19.65ms
+2026-11-22 02:00:50,329 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:50,345 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:50,347 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:21.55ms
+2026-11-22 02:00:50,572 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:50,578 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:50,579 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.53ms
+2026-11-22 02:00:50,741 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:50,747 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:50,748 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:7.95ms
+2026-11-22 02:00:50,924 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:50,929 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:50,930 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.20ms
+2026-11-22 02:00:51,150 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:51,157 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:51,158 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:9.96ms
+2026-11-22 02:00:51,359 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:51,365 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:51,366 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:9.63ms
+2026-11-22 02:00:51,551 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:51,557 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:51,559 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.55ms
+2026-11-22 02:00:51,762 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:51,767 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:51,768 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:7.94ms
+2026-11-22 02:00:52,010 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:52,020 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:52,022 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:13.54ms
+2026-11-22 02:00:52,254 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:52,261 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:52,262 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:10.91ms
+2026-11-22 02:00:52,510 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:52,518 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:52,520 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:11.48ms
+2026-11-22 02:00:52,773 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:52,778 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:52,779 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:7.84ms
+2026-11-22 02:00:53,071 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:53,085 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:53,087 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:18.94ms
+2026-11-22 02:00:53,406 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:53,415 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:53,416 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:14.44ms
+2026-11-22 02:00:53,770 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:53,782 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:53,784 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:17.14ms
+2026-11-22 02:00:54,057 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:54,063 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:54,064 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:9.13ms
+2026-11-22 02:00:54,317 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:54,327 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:54,329 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:12.98ms
+2026-11-22 02:00:54,623 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:54,634 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:54,636 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:17.26ms
+2026-11-22 02:00:54,951 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:54,957 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:54,958 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:7.95ms
+2026-11-22 02:00:55,193 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:55,200 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:55,202 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:11.55ms
+2026-11-22 02:00:55,446 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:55,456 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:55,458 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:19.38ms
+2026-11-22 02:00:55,790 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:55,798 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:55,799 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:11.85ms
+2026-11-22 02:00:56,036 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:56,048 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:56,049 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:15.73ms
+2026-11-22 02:00:56,246 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:56,252 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:56,254 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:9.81ms
+2026-11-22 02:00:56,479 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:56,485 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:56,486 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:9.34ms
+2026-11-22 02:00:56,700 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:56,707 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:56,709 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:13.15ms
+2026-11-22 02:00:56,930 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:56,935 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:56,936 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.82ms
+2026-11-22 02:00:57,231 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:57,240 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:57,242 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:12.27ms
+2026-11-22 02:00:57,462 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:57,470 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:57,471 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:10.42ms
+2026-11-22 02:00:57,669 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:57,675 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:57,676 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.32ms
+2026-11-22 02:00:57,920 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:57,929 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:57,931 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:21.85ms
+2026-11-22 02:00:58,221 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:58,232 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:58,234 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:15.92ms
+2026-11-22 02:00:58,574 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:58,583 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:58,589 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:19.43ms
+2026-11-22 02:00:58,957 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:58,966 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:58,967 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:11.94ms
+2026-11-22 02:00:59,235 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:59,243 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:59,244 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:11.38ms
+2026-11-22 02:00:59,497 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:59,504 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:59,506 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:11.01ms
+2026-11-22 02:00:59,719 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:00:59,726 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:00:59,727 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:11.28ms
+2026-11-22 02:01:00,130 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:00,140 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:00,143 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:16.78ms
+2026-11-22 02:01:00,473 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:00,482 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:00,484 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:13.81ms
+2026-11-22 02:01:00,755 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:00,762 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:00,763 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:10.58ms
+2026-11-22 02:01:01,046 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:01,055 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:01,056 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:12.43ms
+2026-11-22 02:01:01,291 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:01,300 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:01,302 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:12.03ms
+2026-11-22 02:01:01,535 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:01,542 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:01,542 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.50ms
+2026-11-22 02:01:01,838 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:01,844 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:01,845 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.53ms
+2026-11-22 02:01:02,071 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,081 - INFO - CACHE POPULATED: Key search:plumber:all:1:5:True stored for 5 minutes.
+2026-11-22 02:01:02,082 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:13.65ms
+2026-11-22 02:01:02,091 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,094 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:6.10ms
+2026-11-22 02:01:02,104 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,105 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.24ms
+2026-11-22 02:01:02,115 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,116 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.25ms
+2026-11-22 02:01:02,125 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,127 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.50ms
+2026-11-22 02:01:02,137 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,141 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:6.73ms
+2026-11-22 02:01:02,152 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,154 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.41ms
+2026-11-22 02:01:02,163 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,164 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.32ms
+2026-11-22 02:01:02,171 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,173 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.89ms
+2026-11-22 02:01:02,180 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,182 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.04ms
+2026-11-22 02:01:02,189 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,190 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.05ms
+2026-11-22 02:01:02,198 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,200 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.94ms
+2026-11-22 02:01:02,211 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,212 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.97ms
+2026-11-22 02:01:02,218 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,219 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.10ms
+2026-11-22 02:01:02,224 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,225 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.14ms
+2026-11-22 02:01:02,234 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,235 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.39ms
+2026-11-22 02:01:02,243 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,244 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.47ms
+2026-11-22 02:01:02,257 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,258 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.66ms
+2026-11-22 02:01:02,272 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,273 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.91ms
+2026-11-22 02:01:02,286 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,288 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.06ms
+2026-11-22 02:01:02,296 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,297 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.88ms
+2026-11-22 02:01:02,310 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,312 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.78ms
+2026-11-22 02:01:02,328 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,329 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.94ms
+2026-11-22 02:01:02,339 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,341 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.98ms
+2026-11-22 02:01:02,356 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,358 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:7.54ms
+2026-11-22 02:01:02,369 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,370 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.16ms
+2026-11-22 02:01:02,380 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,381 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.96ms
+2026-11-22 02:01:02,390 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,392 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.15ms
+2026-11-22 02:01:02,409 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,410 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.31ms
+2026-11-22 02:01:02,426 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,427 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.20ms
+2026-11-22 02:01:02,437 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,438 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.36ms
+2026-11-22 02:01:02,447 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,449 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.25ms
+2026-11-22 02:01:02,457 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,458 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.50ms
+2026-11-22 02:01:02,466 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,468 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.73ms
+2026-11-22 02:01:02,476 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,477 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.66ms
+2026-11-22 02:01:02,489 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,491 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.37ms
+2026-11-22 02:01:02,500 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,501 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.15ms
+2026-11-22 02:01:02,510 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,512 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.85ms
+2026-11-22 02:01:02,521 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,522 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.25ms
+2026-11-22 02:01:02,534 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,535 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.97ms
+2026-11-22 02:01:02,543 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,544 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.27ms
+2026-11-22 02:01:02,555 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,557 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.77ms
+2026-11-22 02:01:02,569 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,571 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.55ms
+2026-11-22 02:01:02,581 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,583 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.23ms
+2026-11-22 02:01:02,590 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,592 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.88ms
+2026-11-22 02:01:02,601 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,602 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.40ms
+2026-11-22 02:01:02,608 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,609 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.79ms
+2026-11-22 02:01:02,623 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,624 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.61ms
+2026-11-22 02:01:02,634 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,636 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.36ms
+2026-11-22 02:01:02,643 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,644 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:2.42ms
+2026-11-22 02:01:02,652 - INFO - CACHE HIT: Returning results for key search:plumber:all:1:5:True
+2026-11-22 02:01:02,655 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.42ms
+2026-11-22 02:23:11,792 - INFO - IP:172.19.0.1 | POST /api/v1/auth/register | Status:201 | Time:914.07ms
+2026-11-22 02:23:33,066 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:401 | Time:80.30ms
+2026-11-22 02:23:52,286 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:401 | Time:13.06ms
+2026-11-22 02:24:49,919 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:200 | Time:383.30ms
+2026-11-22 02:25:07,898 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:200 | Time:253.19ms
+2026-11-22 02:26:01,677 - INFO - IP:172.19.0.1 | POST /api/v1/workers/ | Status:404 | Time:76.15ms
+2026-11-22 02:26:15,685 - INFO - IP:172.19.0.1 | POST /api/v1/workers/ | Status:404 | Time:20.05ms
+2026-11-22 02:29:23,330 - INFO - IP:172.19.0.1 | POST /api/v1/workers/ | Status:201 | Time:308.15ms
+2026-11-22 02:30:28,111 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:plumber:isb:1:5:False
+2026-11-22 02:30:28,244 - INFO - CACHE POPULATED: Key search:plumber:isb:1:5:False stored for 5 minutes.
+2026-11-22 02:30:28,261 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:184.00ms
+2026-11-22 02:34:18,687 - INFO - IP:172.19.0.1 | POST /api/v1/jobs/ | Status:403 | Time:255.80ms
