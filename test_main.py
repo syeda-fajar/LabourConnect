@@ -1,10 +1,16 @@
 import pytest
+from sqlalchemy import text
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from app.main import app
-from app.database import Base, get_db
-
-TEST_DATABASE_URL = "postgresql://your_db_user:your_db_password@db:5432/your_test_db"
+from main import app
+from database import Base, get_db
+import uuid
+from seed import seed_skills
+import os
+from dotenv import load_dotenv
+load_dotenv()
+TEST_DATABASE_URL = os.environ["DATABASE_URL"]
 engine = create_engine(TEST_DATABASE_URL)
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
@@ -12,9 +18,13 @@ TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engin
 def setup_database():
   
     Base.metadata.create_all(bind=engine)
+    seed_skills()
     yield
-  
-    Base.metadata.drop_all(bind=engine)
+    with engine.begin() as connection:
+        connection.execute(text("SET CONSTRAINTS ALL DEFERRED;")) 
+        for table in reversed(Base.metadata.sorted_tables):
+                        connection.execute(text(f'TRUNCATE TABLE "{table.name}" RESTART IDENTITY CASCADE;'))
+
 
 @pytest.fixture(scope="function")
 def client():
@@ -282,7 +292,7 @@ def test_create_job_rating_success(client):
     customer_token = c_login.json()["access_token"]
     customer_headers = {"Authorization": f"Bearer {customer_token}"}
     
-    # Book Job
+  
     booking_res = client.post("/api/v1/jobs/", json={"worker_id": real_worker_id, "skills_id": 1}, headers=customer_headers)
     job_id = booking_res.json()["id"]
 

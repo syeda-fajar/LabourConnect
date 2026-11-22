@@ -94,6 +94,6 @@ async def HealthCheck(db:Session=Depends(get_db)):
     except Exception as e:
         print(f"Health check failed: {e}")
         raise HTTPException(
-            status_code=500, 
+            status_code=503, 
             detail="Database connection unsuccessful"
         )

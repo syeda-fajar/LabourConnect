@@ -24,8 +24,12 @@ class WorkerProfileCreate(BaseModel):
     hourly_rate : Optional[int] = None
 
 class workerUpadte(BaseModel):
-     is_available:StrictBool
+     is_available:Optional[StrictBool]=None
      hourly_rate: Optional[int] = None
+     phone_no: Optional[str]= None
+     location: Optional[str]= None
+     skill_ids: Optional[list[int]]= None
+    
 
 
 class WorkerSearchOut(BaseModel):

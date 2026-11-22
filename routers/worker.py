@@ -48,6 +48,37 @@ async def workerProfileCreate(
 
     return new_profile
 
+@router.patch("/",status_code=status.HTTP_200_OK )
+async def workerProfileUpdate(
+    worker_data: workerUpadte,
+    db: Session = Depends(get_db),
+    currentUser: dict = Depends(get_worker_role)
+):
+    user_profile = db.query(Worker_profile).filter(Worker_profile.user_id == currentUser["id"]).first()
+    if  not user_profile:
+            raise HTTPException(status_code=404, detail="Worker profile dont exists.")
+    if worker_data.phone_no is not  None:
+        user_profile.phone_no=worker_data.phone_no
+    if worker_data.location is not  None:
+            user_profile.location=worker_data.location
+    if worker_data.hourly_rate is not  None:
+                user_profile.hourly_rate=worker_data.hourly_rate
+    if worker_data.is_available is not  None:
+                user_profile.is_available=worker_data.is_available
+    if worker_data.skill_ids is not None:
+         skills_from_db = db.query(Skills).filter(Skills.id.in_(worker_data.skill_ids)).all()
+         if len(skills_from_db) != len(worker_data.skill_ids):
+                     raise HTTPException(status_code=404, detail="One or more skill IDs not found")
+         user_profile.skills=skills_from_db
+    db.commit()
+    db.refresh(user_profile)
+    return user_profile
+
+
+
+    
+
+
 
 
 

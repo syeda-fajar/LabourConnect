@@ -2775,3 +2775,183 @@ NameError: name 'or_' is not defined. Did you mean: 'ord'?
 2026-06-05 04:33:21,282 - INFO - Scheduler started
 2026-06-05 04:33:21,285 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-06-05 04:33:21 UTC)" (scheduled at 2026-06-05 04:33:21.277290+00:00)
 2026-06-05 04:33:21,343 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-06-05 06:33:21 UTC)" executed successfully
+2026-10-23 03:57:07,245 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-10-23 03:57:07,249 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-10-23 03:57:07,250 - INFO - Scheduler started
+2026-10-23 03:57:07,251 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-23 03:57:07 UTC)" (scheduled at 2026-10-23 03:57:07.244927+00:00)
+2026-10-23 03:57:07,324 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-23 05:57:07 UTC)" executed successfully
+2026-10-23 06:08:53,365 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-23 07:57:07 UTC)" was missed by 0:11:46.093286
+2026-10-23 08:28:03,861 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-23 09:57:07 UTC)" was missed by 0:30:56.591980
+2026-10-24 01:33:05,996 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-24 01:57:07 UTC)" was missed by 1:35:58.738079
+2026-10-24 01:57:07,279 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-24 03:57:07 UTC)" (scheduled at 2026-10-24 01:57:07.244927+00:00)
+2026-10-24 01:57:08,244 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-24 03:57:07 UTC)" executed successfully
+2026-10-24 09:26:20,641 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-24 09:57:07 UTC)" was missed by 1:29:13.354256
+2026-10-25 02:36:47,949 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-25 03:57:07 UTC)" was missed by 0:39:40.690846
+2026-10-25 10:36:15,213 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-25 11:57:07 UTC)" was missed by 0:39:07.951891
+2026-10-25 12:02:21,531 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-25 13:57:07 UTC)" was missed by 0:05:14.270856
+2026-10-26 02:08:37,535 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-10-26 02:08:37,548 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-10-26 02:08:37,550 - INFO - Scheduler started
+2026-10-26 02:08:37,554 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-26 02:08:37 UTC)" (scheduled at 2026-10-26 02:08:37.531247+00:00)
+2026-10-26 02:08:37,651 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-26 04:08:37 UTC)" executed successfully
+2026-10-26 02:28:48,592 - INFO - IP:172.19.0.1 | GET /docs | Status:200 | Time:1.38ms
+2026-10-26 02:28:50,358 - INFO - IP:172.19.0.1 | GET /openapi.json | Status:200 | Time:60.16ms
+2026-10-26 03:15:23,968 - INFO - Scheduler has been shut down
+2026-10-30 02:04:19,189 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-10-30 02:04:19,194 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-10-30 02:04:19,195 - INFO - Scheduler started
+2026-10-30 02:04:19,198 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-30 02:04:19 UTC)" (scheduled at 2026-10-30 02:04:19.185666+00:00)
+2026-10-30 02:04:19,300 - ERROR - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-30 04:04:19 UTC)" raised an exception
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedTable: relation "Workers" does not exist
+LINE 1: UPDATE "Workers" SET is_available=false WHERE "Workers".is_a...
+               ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/apscheduler/executors/base.py", line 125, in run_job
+    retval = job.func(*job.args, **job.kwargs)
+  File "/app/schedular.py", line 12, in expire_inactive_workers
+    expired_count = db.query(Worker_profile).filter(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3311, in update
+    self.session.execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1660, in orm_execute_statement
+    return super().orm_execute_statement(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedTable) relation "Workers" does not exist
+LINE 1: UPDATE "Workers" SET is_available=false WHERE "Workers".is_a...
+               ^
+
+[SQL: UPDATE "Workers" SET is_available=%(is_available)s WHERE "Workers".is_available = true AND ("Workers".last_available_at <= %(last_available_at_1)s OR "Workers".last_available_at IS NULL)]
+[parameters: {'is_available': False, 'last_available_at_1': datetime.datetime(2026, 10, 30, 0, 4, 19, 199998)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-10-30 02:49:37,287 - INFO - Scheduler has been shut down
+2026-10-30 02:49:46,878 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-10-30 02:49:46,883 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-10-30 02:49:46,884 - INFO - Scheduler started
+2026-10-30 02:49:46,885 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-30 02:49:46 UTC)" (scheduled at 2026-10-30 02:49:46.877424+00:00)
+2026-10-30 02:49:46,952 - ERROR - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-10-30 04:49:46 UTC)" raised an exception
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UndefinedTable: relation "Workers" does not exist
+LINE 1: UPDATE "Workers" SET is_available=false WHERE "Workers".is_a...
+               ^
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.10/site-packages/apscheduler/executors/base.py", line 125, in run_job
+    retval = job.func(*job.args, **job.kwargs)
+  File "/app/schedular.py", line 12, in expire_inactive_workers
+    expired_count = db.query(Worker_profile).filter(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/query.py", line 3311, in update
+    self.session.execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2351, in execute
+    return self._execute_internal(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/session.py", line 2249, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/bulk_persistence.py", line 1660, in orm_execute_statement
+    return super().orm_execute_statement(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+    result = conn.execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/sql/elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+    self.dialect.do_execute(
+  File "/usr/local/lib/python3.10/site-packages/sqlalchemy/engine/default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedTable) relation "Workers" does not exist
+LINE 1: UPDATE "Workers" SET is_available=false WHERE "Workers".is_a...
+               ^
+
+[SQL: UPDATE "Workers" SET is_available=%(is_available)s WHERE "Workers".is_available = true AND ("Workers".last_available_at <= %(last_available_at_1)s OR "Workers".last_available_at IS NULL)]
+[parameters: {'is_available': False, 'last_available_at_1': datetime.datetime(2026, 10, 30, 0, 49, 46, 888455)}]
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-10-30 03:25:17,107 - INFO - IP:172.19.0.1 | GET /docs | Status:200 | Time:61.71ms
+2026-10-30 03:25:19,072 - INFO - IP:172.19.0.1 | GET /openapi.json | Status:200 | Time:346.74ms
+2026-11-02 02:13:33,118 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-02 02:13:33,124 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-11-02 02:13:33,125 - INFO - Scheduler started
+2026-11-02 02:13:33,127 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 02:13:33 UTC)" (scheduled at 2026-11-02 02:13:33.116237+00:00)
+2026-11-02 02:13:33,158 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 04:13:33 UTC)" executed successfully
+2026-11-02 05:42:01,369 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 06:13:33 UTC)" was missed by 1:28:28.237118
+2026-11-02 06:13:33,206 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 08:13:33 UTC)" (scheduled at 2026-11-02 06:13:33.116237+00:00)
+2026-11-02 06:13:33,862 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 08:13:33 UTC)" executed successfully
+2026-11-02 10:00:26,165 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 10:13:33 UTC)" was missed by 1:46:53.041705
+2026-11-02 10:13:33,129 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 12:13:33 UTC)" (scheduled at 2026-11-02 10:13:33.116237+00:00)
+2026-11-02 10:13:33,352 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-02 12:13:33 UTC)" executed successfully
+2026-11-06 10:20:38,645 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-06 10:20:38,658 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-11-06 10:20:38,661 - INFO - Scheduler started
+2026-11-06 10:20:38,671 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-06 10:20:38 UTC)" (scheduled at 2026-11-06 10:20:38.641981+00:00)
+2026-11-06 10:20:38,737 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-06 12:20:38 UTC)" executed successfully
+2026-11-06 10:22:18,002 - INFO - Scheduler has been shut down
+2026-11-06 10:22:38,842 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-06 10:22:38,864 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-11-06 10:22:38,866 - INFO - Scheduler started
+2026-11-06 10:22:38,873 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-06 10:22:38 UTC)" (scheduled at 2026-11-06 10:22:38.840615+00:00)
+2026-11-06 10:22:39,058 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-06 12:22:38 UTC)" executed successfully
+2026-11-07 00:19:21,436 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-07 00:22:38 UTC)" was missed by 1:56:42.541988
+2026-11-07 00:22:38,847 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-07 02:22:38 UTC)" (scheduled at 2026-11-07 00:22:38.840615+00:00)
+2026-11-07 00:22:39,803 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-07 02:22:38 UTC)" executed successfully
+2026-11-07 05:29:11,342 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-07 06:22:38 UTC)" was missed by 1:06:32.486404
+2026-11-07 14:56:23,453 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-07 16:22:38 UTC)" was missed by 0:33:44.603084
+2026-11-07 17:18:21,850 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-07 18:22:38 UTC)" was missed by 0:55:43.002774
+2026-11-07 20:27:06,455 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-07 22:22:38 UTC)" was missed by 0:04:27.612173
+2026-11-08 01:40:14,222 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-08 02:22:38 UTC)" was missed by 1:17:35.370057
+2026-11-08 02:25:01,762 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-08 04:22:38 UTC)" was missed by 0:02:22.913100
+2026-11-08 06:02:53,674 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-08 06:22:38 UTC)" was missed by 1:40:14.823179
+2026-11-08 06:22:38,855 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-08 06:22:38 UTC)" (scheduled at 2026-11-08 06:22:38.840615+00:00)
+2026-11-08 06:22:38,910 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-08 08:22:38 UTC)" executed successfully
+2026-11-08 10:44:42,177 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-08 12:22:38 UTC)" was missed by 0:22:03.300916
+2026-11-09 00:54:57,894 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-09 02:22:38 UTC)" was missed by 0:32:19.039381
+2026-11-09 02:50:19,346 - WARNING - Run time of job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-09 04:22:38 UTC)" was missed by 0:27:40.496577
+2026-11-09 04:22:38,864 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-09 06:22:38 UTC)" (scheduled at 2026-11-09 04:22:38.840615+00:00)
+2026-11-09 04:22:39,311 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-09 06:22:38 UTC)" executed successfully
+2026-11-22 01:47:18,117 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-11-22 01:47:18,122 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-11-22 01:47:18,122 - INFO - Scheduler started
+2026-11-22 01:47:18,126 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-22 01:47:18 UTC)" (scheduled at 2026-11-22 01:47:18.116037+00:00)
+2026-11-22 01:47:18,197 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-11-22 03:47:18 UTC)" executed successfully
+2026-11-22 01:49:12,213 - INFO - IP:172.19.0.1 | GET /workers | Status:404 | Time:11.37ms
