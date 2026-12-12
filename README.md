@@ -28,6 +28,7 @@ I built this project to practice advanced backend design, focusing heavily on da
 | Caching | Redis 7 |
 | Containerization | Docker & Docker Compose |
 | Validation | Pydantic |
+| Frontend | React + Vite + Tailwind CSS |
 
 ---
 
@@ -39,7 +40,16 @@ To support a multi-user marketplace, I chose a relational PostgreSQL database. I
 
 ### 2. Job Status State Machine
 
-To avoid messy business logic anomalies (like a worker marking a job as "Completed" before it was even "Accepted"), I built a validation layer inside the status route. It checks the current state against a  *** need upsdt strict transition matrix ***  before allowing any updates to pass through.
+To avoid messy business logic anomalies (like a worker marking a job as "Completed" before it was even "Accepted"), I built a validation layer inside the status route. It checks the current state against a strict transition matrix before allowing any updates to pass through.
+
+| Current status | Who | Allowed next status |
+|---|---|---|
+| Pending | Worker | Accepted, Rejected |
+| Pending | Customer | Cancelled (soft delete) |
+| Accepted | Worker | In-Progress |
+| In-Progress | Customer | Completed |
+
+A worker cannot accept a new job while another job is `Accepted` or `In-Progress`.
 
 ### 3. Preventing Double-Bookings (The Double Safety Net)
 
@@ -75,6 +85,47 @@ Searching for workers by skill and availability is a heavy database read operati
 
 - **Graceful Degradation:** Wrapped the Redis logic in `try/except` blocks so that if the cache service goes down, the app automatically falls back to PostgreSQL without crashing.
 - **Performance:** Brought query times down from **67.93 ms** to **5.20 ms** under stress testing.
+
+---
+
+## 🖥️ Frontend (React)
+
+A mobile-first web app built for the existing LabourConnect API, providing separate experiences for customers and workers.
+
+- **Stack:** React with Vite (JavaScript), Tailwind CSS, `react-router-dom`, and a plain `fetch` API client (no UI library).
+
+### Pages
+
+| Route | Who | What it does |
+|---|---|---|
+| `/` | Public | Worker search with skill, location, and availability filters, pagination, top-rated workers row, worker details modal with reviews, and booking for logged-in customers |
+| `/login` | Public | Sign in with email and password |
+| `/register` | Public | Create a customer or worker account |
+| `/worker/profile` | Worker | Create or edit worker profile, skills, hourly rate, and availability toggle |
+| `/worker/jobs` | Worker | Manage incoming requests (accept, decline, start job) |
+| `/my-bookings` | Customer | Track bookings, cancel while pending, mark in-progress jobs complete, and rate completed jobs with an optional comment |
+
+### How the Frontend Works with the Backend
+
+- **JWT Auth:** The access token is stored in `localStorage` and sent as a `Bearer` token on authenticated requests.
+- **Form-Encoded Login:** `POST /api/v1/auth/login` is sent as `application/x-www-form-urlencoded` (`username` and `password`) as expected by FastAPI's `OAuth2PasswordRequestForm`.
+- **Auto-Logout on 401:** Any `401` response on an authenticated call clears the stored token, logs the user out, and redirects to `/login`.
+- **State Machine Actions:** Action buttons follow the job state machine (`Pending` → `Accepted` → `In-Progress` → `Completed`, plus `Declined`).
+- **Locked Price:** Bookings display the `agreed_price` locked at booking time.
+- **Busy Worker Guard:** A worker with an active (`Accepted` or `In-Progress`) job cannot accept another request.
+- **Error Handling:** Backend error responses are surfaced using the API's `message` field.
+
+### Endpoints Added for the Frontend
+
+- `GET /api/v1/skills` — Public list of available skills (with idempotent startup seeding if empty).
+- `GET /api/v1/auth/me` — Returns the currently authenticated user's profile.
+- `GET /api/v1/workers/me` — Returns the logged-in worker's own profile.
+- `GET /api/v1/jobs/mine` — Returns jobs belonging to the logged-in customer or worker.
+- **Review Comments:** `POST /api/v1/jobs/rating/{job_id}` accepts an optional `comment`, and `GET /api/v1/jobs/worker/{worker_id}/reviews` returns `customer_name` and `comment`.
+
+> **Caching Note:** Search results are cached in Redis, and the cache is cleared when worker profiles, job statuses, or ratings change.
+
+<!-- Add screenshots here: docs/screenshots/ -->
 
 ---
 
@@ -116,6 +167,8 @@ ALGORITHM=HS256
 ACCESS_TOKEN_EXPIRE_MINUTES=30
 ```
 
+> **CORS Note:** The backend also reads an optional `CORS_ORIGINS` variable (comma-separated, default `http://localhost:5173`), which must include the frontend's address.
+
 ### 2. Launch Containers
 
 ```bash
@@ -125,6 +178,18 @@ docker compose up --build
 Once the containers are healthy, access the interactive Swagger documentation at:
 
 👉 **http://localhost:8000/docs**
+
+### 3. Run the Frontend
+
+Requires **Node.js 18+**:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The app opens at **http://localhost:5173**. You can configure the API base URL via `VITE_API_URL` (default `http://localhost:8000/api/v1`; see `frontend/.env.example`), and customize the currency label via `CURRENCY_LABEL` in `frontend/src/config.js`.
 
 ---
 
