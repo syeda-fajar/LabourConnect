@@ -4135,3 +4135,142 @@ LINE 1: UPDATE "Workers" SET is_available=false WHERE "Workers".is_a...
 2026-12-12 07:02:14,758 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
 2026-12-12 07:02:14,759 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:3.32ms
 2026-12-12 07:03:17,520 - INFO - Scheduler has been shut down
+2026-12-12 07:03:25,233 - INFO - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-12 07:03:25,236 - INFO - Added job "expire_inactive_workers" to job store "default"
+2026-12-12 07:03:25,236 - INFO - Scheduler started
+2026-12-12 07:03:25,238 - INFO - Running job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-12-12 07:03:25 UTC)" (scheduled at 2026-12-12 07:03:25.233309+00:00)
+2026-12-12 07:03:25,253 - INFO - Job "expire_inactive_workers (trigger: interval[2:00:00], next run at: 2026-12-12 09:03:25 UTC)" executed successfully
+2026-12-12 07:03:26,336 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:40.88ms
+2026-12-12 07:03:26,360 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:12.93ms
+2026-12-12 07:03:27,902 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:1.61ms
+2026-12-12 07:03:27,932 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:1.66ms
+2026-12-12 07:03:27,970 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:35.39ms
+2026-12-12 07:03:27,989 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:11.54ms
+2026-12-12 07:03:28,014 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:112.37ms
+2026-12-12 07:03:28,031 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:12.53ms
+2026-12-12 07:03:32,775 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:200 | Time:227.81ms
+2026-12-12 07:03:32,790 - INFO - IP:172.19.0.1 | GET /api/v1/auth/me | Status:200 | Time:9.41ms
+2026-12-12 07:03:32,825 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:16.28ms
+2026-12-12 07:03:32,829 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:all:all:1:6:False
+2026-12-12 07:03:32,843 - INFO - CACHE POPULATED: Key search:all:all:1:6:False stored for 5 minutes.
+2026-12-12 07:03:32,850 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:39.87ms
+2026-12-12 07:03:32,851 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:41.70ms
+2026-12-12 07:03:32,854 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:2.92ms
+2026-12-12 07:03:32,868 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:9.49ms
+2026-12-12 07:03:32,869 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:9.34ms
+2026-12-12 07:03:32,875 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:03:32,878 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:13.85ms
+2026-12-12 07:03:32,883 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:8.82ms
+2026-12-12 07:03:49,717 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:200 | Time:157.14ms
+2026-12-12 07:03:49,727 - INFO - IP:172.19.0.1 | GET /api/v1/auth/me | Status:200 | Time:3.99ms
+2026-12-12 07:03:49,750 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:1.54ms
+2026-12-12 07:03:49,771 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:13.59ms
+2026-12-12 07:03:49,777 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:4.54ms
+2026-12-12 07:03:49,815 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:03:49,818 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:5.89ms
+2026-12-12 07:03:49,819 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:5.57ms
+2026-12-12 07:03:49,824 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:03:49,826 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:4.17ms
+2026-12-12 07:03:49,840 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:13.50ms
+2026-12-12 07:03:49,845 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:16.99ms
+2026-12-12 07:03:51,960 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/worker/1/reviews | Status:200 | Time:53.81ms
+2026-12-12 07:04:00,861 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:200 | Time:129.95ms
+2026-12-12 07:04:00,884 - INFO - IP:172.19.0.1 | GET /api/v1/auth/me | Status:200 | Time:4.64ms
+2026-12-12 07:04:00,913 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:0.72ms
+2026-12-12 07:04:00,919 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:0.38ms
+2026-12-12 07:04:00,941 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:04:00,942 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:11.68ms
+2026-12-12 07:04:00,944 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:12.01ms
+2026-12-12 07:04:00,962 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:16.23ms
+2026-12-12 07:04:01,001 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:04:01,004 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:56.94ms
+2026-12-12 07:04:01,008 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:59.59ms
+2026-12-12 07:04:01,019 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:8.38ms
+2026-12-12 07:04:03,466 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/worker/2/reviews | Status:200 | Time:14.86ms
+2026-12-12 07:04:07,061 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:1.30ms
+2026-12-12 07:04:07,076 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:3.59ms
+2026-12-12 07:04:07,086 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:5.94ms
+2026-12-12 07:04:07,098 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:27.55ms
+2026-12-12 07:04:07,107 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:9.87ms
+2026-12-12 07:04:07,118 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:8.97ms
+2026-12-12 07:04:08,388 - INFO - IP:172.19.0.1 | PATCH /api/v1/workers/ | Status:200 | Time:31.21ms
+2026-12-12 07:04:10,334 - INFO - IP:172.19.0.1 | PATCH /api/v1/workers/ | Status:200 | Time:53.42ms
+2026-12-12 07:04:10,353 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:10.77ms
+2026-12-12 07:04:12,635 - INFO - IP:172.19.0.1 | PATCH /api/v1/workers/ | Status:200 | Time:20.78ms
+2026-12-12 07:04:12,650 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:6.82ms
+2026-12-12 07:04:20,195 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:200 | Time:102.84ms
+2026-12-12 07:04:20,204 - INFO - IP:172.19.0.1 | GET /api/v1/auth/me | Status:200 | Time:4.73ms
+2026-12-12 07:04:20,222 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:0.45ms
+2026-12-12 07:04:20,240 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:14.78ms
+2026-12-12 07:04:20,246 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:all:all:1:6:False
+2026-12-12 07:04:20,254 - INFO - CACHE POPULATED: Key search:all:all:1:6:False stored for 5 minutes.
+2026-12-12 07:04:20,255 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:10.89ms
+2026-12-12 07:04:20,259 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:17.48ms
+2026-12-12 07:04:20,261 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:18.79ms
+2026-12-12 07:04:20,273 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:04:20,275 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:12.37ms
+2026-12-12 07:04:20,277 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:14.09ms
+2026-12-12 07:04:20,278 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:14.59ms
+2026-12-12 07:04:23,560 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/worker/1/reviews | Status:200 | Time:18.79ms
+2026-12-12 07:04:26,994 - INFO - IP:172.19.0.1 | POST /api/v1/jobs/ | Status:201 | Time:66.08ms
+2026-12-12 07:04:27,033 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:11.96ms
+2026-12-12 07:04:27,050 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:9.73ms
+2026-12-12 07:04:34,543 - INFO - IP:172.19.0.1 | POST /api/v1/auth/login | Status:200 | Time:135.48ms
+2026-12-12 07:04:34,554 - INFO - IP:172.19.0.1 | GET /api/v1/auth/me | Status:200 | Time:3.59ms
+2026-12-12 07:04:34,573 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:0.57ms
+2026-12-12 07:04:34,588 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:04:34,590 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:11.37ms
+2026-12-12 07:04:34,592 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:12.74ms
+2026-12-12 07:04:34,600 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:3.65ms
+2026-12-12 07:04:34,609 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:17.77ms
+2026-12-12 07:04:34,612 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:04:34,615 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:15.56ms
+2026-12-12 07:04:34,622 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:11.99ms
+2026-12-12 07:04:34,626 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:9.85ms
+2026-12-12 07:04:44,531 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:11.14ms
+2026-12-12 07:04:44,548 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:7.64ms
+2026-12-12 07:04:46,982 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:1.11ms
+2026-12-12 07:04:47,000 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:0.48ms
+2026-12-12 07:04:47,014 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:29.44ms
+2026-12-12 07:04:47,016 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:20.23ms
+2026-12-12 07:04:47,031 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:7.30ms
+2026-12-12 07:04:47,042 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:22.63ms
+2026-12-12 07:04:49,312 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:20.85ms
+2026-12-12 07:04:49,345 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:21.53ms
+2026-12-12 07:04:51,814 - INFO - Worker 1 is now BUSY.
+2026-12-12 07:04:51,822 - INFO - IP:172.19.0.1 | PATCH /api/v1/jobs/4/status | Status:200 | Time:51.73ms
+2026-12-12 07:04:51,835 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/mine | Status:200 | Time:6.21ms
+2026-12-12 07:05:13,909 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:0.51ms
+2026-12-12 07:05:13,923 - INFO - CACHE MISS: Fetching from PostgreSQL for key search:all:all:1:6:False
+2026-12-12 07:05:13,930 - INFO - CACHE POPULATED: Key search:all:all:1:6:False stored for 5 minutes.
+2026-12-12 07:05:13,932 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:21.08ms
+2026-12-12 07:05:13,937 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:23.63ms
+2026-12-12 07:05:13,950 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:6.66ms
+2026-12-12 07:05:13,957 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:22.85ms
+2026-12-12 07:05:13,959 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:05:13,965 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:15.90ms
+2026-12-12 07:05:13,976 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:13.28ms
+2026-12-12 07:05:13,978 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:11.17ms
+2026-12-12 07:05:18,621 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/worker/1/reviews | Status:200 | Time:6.26ms
+2026-12-12 07:05:46,269 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:1.03ms
+2026-12-12 07:05:46,306 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:7.37ms
+2026-12-12 07:05:46,317 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:22.33ms
+2026-12-12 07:05:46,339 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:63.69ms
+2026-12-12 07:05:46,362 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:15.31ms
+2026-12-12 07:05:46,377 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:25.86ms
+2026-12-12 07:05:48,711 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:2.46ms
+2026-12-12 07:05:48,737 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:05:48,739 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:30.17ms
+2026-12-12 07:05:48,740 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:29.27ms
+2026-12-12 07:05:48,743 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:1.05ms
+2026-12-12 07:05:48,753 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:11.91ms
+2026-12-12 07:05:48,756 - INFO - CACHE HIT: Returning results for key search:all:all:1:6:False
+2026-12-12 07:05:48,758 - INFO - IP:172.19.0.1 | GET /api/v1/workers/ | Status:200 | Time:8.87ms
+2026-12-12 07:05:48,768 - INFO - IP:172.19.0.1 | GET /api/v1/jobs/top-rated | Status:200 | Time:13.42ms
+2026-12-12 07:05:48,773 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:12.82ms
+2026-12-12 07:06:29,764 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:2.06ms
+2026-12-12 07:06:29,777 - INFO - IP:172.19.0.1 | GET /api/v1/skills | Status:307 | Time:0.60ms
+2026-12-12 07:06:29,806 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:43.34ms
+2026-12-12 07:06:29,808 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:18.84ms
+2026-12-12 07:06:29,827 - INFO - IP:172.19.0.1 | GET /api/v1/skills/ | Status:200 | Time:9.25ms
+2026-12-12 07:06:29,843 - INFO - IP:172.19.0.1 | GET /api/v1/workers/me | Status:200 | Time:28.35ms
