@@ -1,14 +1,14 @@
 from database import engine,get_db
 from models import Users,Worker_profile,Skills
 from fastapi import Depends,APIRouter,status,HTTPException
-from sqlalchemy.orm import Session,join,joinedload
+from sqlalchemy.orm import Session,join,joinedload,selectinload
 from schemas import WorkerProfileCreate,workerUpadte,PaginatedWorkerResponse,WorkerSearchOut
 from typing import Optional,List
 from oauth import get_worker_role
 from datetime  import datetime
 import json
 from fastapi.encoders import jsonable_encoder
-from redis_config import redis_client
+from redis_config import redis_client, invalidate_search_cache
 import logging
 logger = logging.getLogger(__name__)
 router = APIRouter(
@@ -44,6 +44,7 @@ async def workerProfileCreate(
         
     db.add(new_profile)
     db.commit()
+    invalidate_search_cache()
     db.refresh(new_profile)
 
     return new_profile
@@ -71,6 +72,7 @@ async def workerProfileUpdate(
                      raise HTTPException(status_code=404, detail="One or more skill IDs not found")
          user_profile.skills=skills_from_db
     db.commit()
+    invalidate_search_cache()
     db.refresh(user_profile)
     return user_profile
 
@@ -81,6 +83,20 @@ async def workerProfileUpdate(
 
 
 
+
+
+@router.get("/me", response_model=WorkerSearchOut)
+async def get_my_worker_profile(
+    db: Session = Depends(get_db),
+    currentUser: dict = Depends(get_worker_role)
+):
+    profile = db.query(Worker_profile).options(
+        joinedload(Worker_profile.user),
+        selectinload(Worker_profile.skills)
+    ).filter(Worker_profile.user_id == currentUser["id"]).first()
+    if not profile:
+        raise HTTPException(status_code=404, detail="Worker profile not found.")
+    return profile
 
 
 @router.get("/", response_model=PaginatedWorkerResponse)
@@ -109,7 +125,10 @@ async def get_workers(
     logger.info(f"CACHE MISS: Fetching from PostgreSQL for key {cache_key}")
 
    
-    query = db.query(Worker_profile).options(joinedload(Worker_profile.user))
+    query = db.query(Worker_profile).options(
+        joinedload(Worker_profile.user),
+        selectinload(Worker_profile.skills)
+    )
     
     if skill:
         query = query.join(Worker_profile.skills).filter(Skills.skills_name.ilike(f"%{skill}%"))

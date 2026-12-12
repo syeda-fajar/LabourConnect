@@ -72,7 +72,7 @@ class Rating(Base):
     worker_id = Column(Integer,ForeignKey("Workers.id",ondelete="CASCADE"))
     job_id= Column(Integer,ForeignKey("Job.id",ondelete="CASCADE"))
     score = Column(FLOAT,nullable=False)
-    comment = Column(String,nullable=True)
+    comment = Column(Text, nullable=True)
 
     __table_args__ = (
         UniqueConstraint('customer_id', 'job_id', name='_customer_job_rating_uc'),

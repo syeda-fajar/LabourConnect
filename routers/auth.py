@@ -6,7 +6,7 @@ from schemas import UserCreate,UserOut,WorkerProfileCreate,workerUpadte
 from utils import hash_password,verify_password,jwt_token
 from fastapi.security import OAuth2PasswordRequestForm
 from typing import Annotated
-from oauth import get_worker_role
+from oauth import get_worker_role, get_current_user
 from datetime  import datetime
 from exceptions import LabourConnectException
 router = APIRouter(
@@ -66,3 +66,14 @@ async def login(
    
     access_token = jwt_token(data={"user_id": user.id, "role": user.role})
     return {"access_token": access_token, "token_type": "bearer"}
+
+
+@router.get("/me", response_model=UserOut)
+async def get_me(
+    current_user: dict = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    user = db.query(Users).filter(Users.id == current_user["id"]).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return user

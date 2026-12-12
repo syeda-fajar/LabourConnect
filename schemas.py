@@ -32,6 +32,13 @@ class workerUpadte(BaseModel):
     
 
 
+class SkillOut(BaseModel):
+    id: int
+    skills_name: str
+
+    model_config = ConfigDict(from_attributes=True)
+
+
 class WorkerSearchOut(BaseModel):
     id: int
     user_id: Optional[int] = None 
@@ -42,6 +49,7 @@ class WorkerSearchOut(BaseModel):
     total_rating: Optional[int] = 0       
     user: Optional[UserOut] = None   
     hourly_rate : Optional[int] = None
+    skills: list[SkillOut] = []
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -63,7 +71,26 @@ class statusUpdate(BaseModel):
 
 class RatingScore(BaseModel):
     score:float =Field(ge=1, le=5)
-    comment:Optional[str] = Field(None, description="Optional user comment")
+    comment: Optional[str] = Field(None, max_length=500)
+
+
+class ReviewOut(BaseModel):
+    score: float
+    comment: Optional[str] = None
+    customer_name: str
+
+
+class JobMineOut(BaseModel):
+    id: int
+    status: str
+    agreed_price: int
+    skills_id: int
+    skill_name: str
+    worker_id: int
+    worker_name: str
+    customer_id: int
+    customer_name: str
+    has_rated: bool
 
 
 

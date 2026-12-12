@@ -1,22 +1,59 @@
+import os
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from schedular import expire_inactive_workers
 import time
 import logging
-from database import get_db
+from database import get_db, SessionLocal
+from models import Skills
+from redis_config import redis_client
 from sqlalchemy.orm import Session
 from contextlib import asynccontextmanager
 from apscheduler.schedulers.background import BackgroundScheduler
 from fastapi import Request,Depends
 from fastapi.responses import JSONResponse
-from routers import auth,worker,job
+from routers import auth,worker,job,skills
 from datetime import datetime
 from exceptions import LabourConnectException
 from fastapi.exceptions import HTTPException
 scheduler = BackgroundScheduler()
+
+DEFAULT_SKILLS = [
+    "Plumber",
+    "Electrician",
+    "Carpenter",
+    "Painter",
+    "Mason",
+    "AC Technician",
+    "Cleaner",
+    "Welder",
+    "Mechanic",
+    "Gardener",
+]
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-   
+    if SessionLocal is not None:
+        db = SessionLocal()
+        try:
+            if db.query(Skills).first() is None:
+                db.add_all([Skills(skills_name=name) for name in DEFAULT_SKILLS])
+                db.commit()
+        except Exception as e:
+            logger.error(f"Failed to seed default skills on startup: {e}")
+            db.rollback()
+        finally:
+            db.close()
+
+    if redis_client:
+        try:
+            keys = list(redis_client.scan_iter("search:*"))
+            if keys:
+                redis_client.delete(*keys)
+        except Exception as e:
+            logger.error(f"Failed to flush search cache on startup: {e}")
+
     scheduler.add_job(expire_inactive_workers, 'interval', hours=2,next_run_time=datetime.now())
     scheduler.start()
     print("Scheduler started...")
@@ -30,9 +67,11 @@ async def lifespan(app: FastAPI):
 API_V1_STR = "/api/v1"
 
 app = FastAPI(lifespan=lifespan)
+
 app.include_router(auth.router, prefix=API_V1_STR)
 app.include_router(worker.router, prefix=API_V1_STR)
 app.include_router(job.router, prefix=API_V1_STR)
+app.include_router(skills.router, prefix=API_V1_STR)
 
 
 logging.basicConfig(
@@ -58,6 +97,16 @@ async def middleware_func(request:Request,call_next):
     logger.info(f"IP:{client_ip} | {method} {path} | Status:{response.status_code} | Time:{formatted_process_time}ms")
 
     return response
+
+
+cors_origins_raw = os.getenv("CORS_ORIGINS", "http://localhost:5173")
+cors_origins = [origin.strip() for origin in cors_origins_raw.split(",") if origin.strip()] or ["http://localhost:5173"]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=cors_origins,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.exception_handler(LabourConnectException)

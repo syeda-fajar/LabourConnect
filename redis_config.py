@@ -21,3 +21,14 @@ else:
    
     logger.warning("ℹ REDIS_URL environment variable not found. Caching will be disabled.")
     redis_client = None
+
+
+def invalidate_search_cache():
+    if not redis_client:
+        return
+    try:
+        keys = list(redis_client.scan_iter("search:*"))
+        if keys:
+            redis_client.delete(*keys)
+    except Exception as e:
+        logger.error(f"Failed to invalidate search cache: {e}")
